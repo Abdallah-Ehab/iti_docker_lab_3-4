@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  nginx:
+    image: nginx:latest
+    container_name: nginx_container
+    networks:
+      - network1
+      - network2
+
+  db:
+    image: mysql:latest
+    container_name: mariadb_container
+    environment:
+      MYSQL_ROOT_PASSWORD: pass
+    networks:
+      - network2
+    volumes:
+      - db_data:/var/lib/mysql
+
+networks:
+  network1:
+    driver: bridge
+  network2:
+    driver: bridge
+
+volumes:
+  db_data:
